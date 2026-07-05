@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>掌心水域 | 摄像头鱼缸交互原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="摄像头互动鱼缸">
+        <canvas id="aquarium" width="1440" height="810"></canvas>
+
+        <aside class="hud">
+          <div class="brand">
+            <span>掌心水域</span>
+            <small id="trackingStatus">等待摄像头</small>
+          </div>
+
+          <div class="meters" aria-label="生态状态">
+            <label>
+              <span>水质</span>
+              <meter id="waterMeter" min="0" max="100" value="72"></meter>
+            </label>
+            <label>
+              <span>亲密</span>
+              <meter id="bondMeter" min="0" max="100" value="42"></meter>
+            </label>
+            <label>
+              <span>压力</span>
+              <meter id="stressMeter" min="0" max="100" value="18"></meter>
+            </label>
+          </div>
+
+          <div class="gesture-feed" id="gestureFeed">把手放到镜头前，慢慢靠近鱼缸</div>
+          <button id="cameraButton" type="button">开启摄像头</button>
+        </aside>
+
+        <div class="action-flash" id="actionFlash">准备互动</div>
+        <div class="hand-cursor" id="handCursor" aria-hidden="true"></div>
+        <canvas id="skeletonCanvas" width="1440" height="810"></canvas>
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="motionCanvas" width="180" height="120"></canvas>
+
+        <div class="demo-panel" aria-label="演示动作">
+          <button type="button" data-action="fist">捏拳 加生物</button>
+          <button type="button" data-action="feed">张嘴 投喂</button>
+          <button type="button" data-action="blink">眨眼 加水</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
